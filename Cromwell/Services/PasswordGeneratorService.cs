@@ -15,9 +15,6 @@ public interface IPasswordGeneratorService
 
 public sealed class PasswordGeneratorService : IPasswordGeneratorService
 {
-    private const byte TryCount = 3;
-    private readonly ITransformer<string, byte[]> _transformer;
-
     public PasswordGeneratorService(ITransformer<string, byte[]> transformer)
     {
         _transformer = transformer;
@@ -29,11 +26,8 @@ public sealed class PasswordGeneratorService : IPasswordGeneratorService
         using var sha = SHA512.Create();
         var hash = new ReadOnlySpan<byte>(sha.ComputeHash(bytes));
         var resultBytes = new byte[passwordOptions.Length].AsSpan();
-
-        var availableBytes = SearchValues.Create(
-            Encoding.ASCII.GetBytes(passwordOptions.AvailableCharacters)
-        );
-
+        var acb = Encoding.ASCII.GetBytes(passwordOptions.AvailableCharacters);
+        var availableBytes = SearchValues.Create(acb);
         GeneratePassword(resultBytes, hash, availableBytes, sha);
         var tryCount = 0;
 
@@ -56,6 +50,9 @@ public sealed class PasswordGeneratorService : IPasswordGeneratorService
 
         return Encoding.ASCII.GetString(resultBytes);
     }
+
+    private const byte TryCount = 3;
+    private readonly ITransformer<string, byte[]> _transformer;
 
     private void GeneratePassword(
         Span<byte> resultBytes,
@@ -108,13 +105,10 @@ public sealed class PasswordGeneratorService : IPasswordGeneratorService
 
     private bool IsAsciiChar(byte b)
     {
-        switch (b)
+        return b switch
         {
-            case < 32:
-            case > 126:
-                return false;
-            default:
-                return true;
-        }
+            < 32 or > 126 => false,
+            _ => true,
+        };
     }
 }
