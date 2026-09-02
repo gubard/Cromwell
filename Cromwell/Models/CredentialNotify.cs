@@ -2,9 +2,9 @@
 using Avalonia.Collections;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Cromwell.Services;
+using FluentIcons.Common;
 using Gaia.Helpers;
 using Gaia.Services;
-using IconPacks.Avalonia.MaterialDesign;
 using Inanna.Helpers;
 using Inanna.Models;
 using Inanna.Services;
@@ -116,38 +116,38 @@ public sealed partial class CredentialNotify
                         _cromwellCommands.ShowDeleteCredentialCommand,
                         this,
                         _appResourceService.GetResource<string>("Lang.Delete"),
-                        PackIconMaterialDesignKind.Delete,
+                        Symbol.Delete,
                         ButtonType.Danger
                     ),
                     new(
                         _cromwellCommands.ShowEditCredentialCommand,
                         this,
                         _appResourceService.GetResource<string>("Lang.Edit"),
-                        PackIconMaterialDesignKind.Edit
+                        Symbol.Edit
                     ),
                     new(
                         _cromwellCommands.ShowChangeParentCommand,
                         this,
                         _appResourceService.GetResource<string>("Lang.ChangeParent"),
-                        PackIconMaterialDesignKind.AccountTree
+                        Symbol.TreeEvergreen
                     ),
                     new(
                         _cromwellCommands.OpenLinkCommand,
                         this,
                         _appResourceService.GetResource<string>("Lang.OpenLink"),
-                        PackIconMaterialDesignKind.Link
+                        Symbol.Link
                     ),
                     new(
                         _cromwellCommands.LoginToClipboardCommand,
                         this,
                         _appResourceService.GetResource<string>("Lang.Login"),
-                        PackIconMaterialDesignKind.Login
+                        Symbol.Person
                     ),
                     new(
                         _cromwellCommands.GeneratePasswordCommand,
                         this,
                         _appResourceService.GetResource<string>("Lang.Password"),
-                        PackIconMaterialDesignKind.Password
+                        Symbol.Password
                     ),
                 ]);
             }
@@ -158,26 +158,26 @@ public sealed partial class CredentialNotify
                         _cromwellCommands.ShowDeleteCredentialCommand,
                         this,
                         _appResourceService.GetResource<string>("Lang.Delete"),
-                        PackIconMaterialDesignKind.Delete,
+                        Symbol.Delete,
                         ButtonType.Danger
                     ),
                     new(
                         _cromwellCommands.ShowEditCredentialCommand,
                         this,
                         _appResourceService.GetResource<string>("Lang.Edit"),
-                        PackIconMaterialDesignKind.Edit
+                        Symbol.Edit
                     ),
                     new(
                         _cromwellCommands.ShowChangeParentCommand,
                         this,
                         _appResourceService.GetResource<string>("Lang.ChangeParent"),
-                        PackIconMaterialDesignKind.AccountTree
+                        Symbol.TreeEvergreen
                     ),
                     new(
                         _cromwellCommands.OpenLinkCommand,
                         this,
                         _appResourceService.GetResource<string>("Lang.OpenLink"),
-                        PackIconMaterialDesignKind.Link
+                        Symbol.Link
                     ),
                 ]);
             }
@@ -209,37 +209,37 @@ public sealed partial class CredentialNotify
                 _cromwellCommands.ShowDeleteCredentialCommand,
                 this,
                 appResourceService.GetResource<string>("Lang.Delete"),
-                PackIconMaterialDesignKind.Delete
+                Symbol.Delete
             ),
             new(
                 _cromwellCommands.ShowEditCredentialCommand,
                 this,
                 appResourceService.GetResource<string>("Lang.Edit"),
-                PackIconMaterialDesignKind.Edit
+                Symbol.Edit
             ),
             new(
                 _cromwellCommands.ShowChangeParentCommand,
                 this,
                 appResourceService.GetResource<string>("Lang.ChangeParent"),
-                PackIconMaterialDesignKind.AccountTree
+                Symbol.TreeEvergreen
             ),
             new(
                 _cromwellCommands.OpenLinkCommand,
                 this,
                 appResourceService.GetResource<string>("Lang.OpenLink"),
-                PackIconMaterialDesignKind.Link
+                Symbol.Link
             ),
             new(
                 _cromwellCommands.LoginToClipboardCommand,
                 this,
                 appResourceService.GetResource<string>("Lang.Login"),
-                PackIconMaterialDesignKind.Login
+                Symbol.Person
             ),
             new(
                 _cromwellCommands.GeneratePasswordCommand,
                 this,
                 appResourceService.GetResource<string>("Lang.Password"),
-                PackIconMaterialDesignKind.Password
+                Symbol.Password
             ),
         ];
     }

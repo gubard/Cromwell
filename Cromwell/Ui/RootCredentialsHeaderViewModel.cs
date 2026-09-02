@@ -11,9 +11,9 @@ public sealed partial class RootCredentialsHeaderViewModel : ViewModelBase
     public RootCredentialsHeaderViewModel(
         IAvaloniaReadOnlyList<InannaCommand> commands,
         IInannaViewModelFactory factory,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         AdaptiveButtons = factory.CreateAdaptiveButtons(commands);
     }

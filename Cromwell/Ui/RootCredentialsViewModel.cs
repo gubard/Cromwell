@@ -4,9 +4,9 @@ using Avalonia.Collections;
 using CommunityToolkit.Mvvm.Input;
 using Cromwell.Models;
 using Cromwell.Services;
+using FluentIcons.Common;
 using Gaia.Helpers;
 using Gaia.Services;
-using IconPacks.Avalonia.MaterialDesign;
 using Inanna.Helpers;
 using Inanna.Models;
 using Inanna.Services;
@@ -50,14 +50,14 @@ public sealed partial class RootCredentialsViewModel
                     ShowMultiEditCommand,
                     null,
                     appResourceService.GetResource<string>("Lang.Edit"),
-                    PackIconMaterialDesignKind.Edit,
+                    Symbol.Edit,
                     isEnable: false
                 ),
                 new(
                     ShowMultiDeleteCommand,
                     null,
                     appResourceService.GetResource<string>("Lang.Delete"),
-                    PackIconMaterialDesignKind.Delete,
+                    Symbol.Delete,
                     ButtonType.Danger,
                     false
                 ),
@@ -125,24 +125,21 @@ public sealed partial class RootCredentialsViewModel
         await WrapCommandAsync(
             () =>
                 DialogService.ShowMessageBoxAsync(
-                    new(
-                        StringFormater
-                            .Format(
-                                AppResourceService.GetResource<string>("Lang.CreatingNewItem"),
-                                AppResourceService.GetResource<string>("Lang.Credential")
-                            )
-                            .DispatchToDialogHeader(),
+                    StringFormater
+                        .Format(
+                            AppResourceService.GetResource<string>("Lang.CreatingNewItem"),
+                            AppResourceService.GetResource<string>("Lang.Credential")
+                        )
+                        .DispatchToDialogHeader(),
+                    credential,
+                    ct,
+                    new DialogButton(
+                        AppResourceService.GetResource<string>("Lang.Create"),
+                        CreateCommand,
                         credential,
-                        SafeExecuteWrapper,
-                        new DialogButton(
-                            AppResourceService.GetResource<string>("Lang.Create"),
-                            CreateCommand,
-                            credential,
-                            DialogButtonType.Primary
-                        ),
-                        DialogService.CancelButton
+                        DialogButtonType.Primary
                     ),
-                    ct
+                    DialogService.CancelButton
                 ),
             ct
         );

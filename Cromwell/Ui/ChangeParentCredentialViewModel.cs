@@ -9,9 +9,9 @@ public sealed partial class ChangeParentCredentialViewModel : ViewModelBase
 {
     public ChangeParentCredentialViewModel(
         ICromwellViewModelFactory factory,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         Tree = factory.CreateCredentialTree();
     }

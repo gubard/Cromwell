@@ -12,9 +12,9 @@ public sealed partial class CredentialTreeViewModel : ViewModelBase, IInit
     public CredentialTreeViewModel(
         ICredentialUiCache credentialUiCache,
         ICredentialUiService credentialUiService,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         _credentialUiService = credentialUiService;
         Roots = credentialUiCache.Roots;

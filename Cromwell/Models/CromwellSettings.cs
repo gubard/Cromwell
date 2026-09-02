@@ -2,7 +2,7 @@
 
 namespace Cromwell.Models;
 
-public sealed class CromwellSettings : ObjectStorageValue<CromwellSettings>
+public sealed record CromwellSettings : ObjectStorageValue<CromwellSettings>
 {
     public string GeneralKey { get; set; } = DefaultGeneralKey;
 

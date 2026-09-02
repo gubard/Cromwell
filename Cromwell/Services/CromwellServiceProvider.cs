@@ -1,6 +1,7 @@
 using Avalonia;
 using Gaia.Helpers;
 using Gaia.Services;
+using Inanna.Models;
 using Inanna.Services;
 using Jab;
 using IServiceProvider = Gaia.Services.IServiceProvider;
@@ -28,12 +29,12 @@ public interface ICromwellServiceProvider
     }
 
     public static IDialogService GetDialogService(
-        IAppResourceService appResourceService,
+        ViewModelServices services,
         ICommandFactory commandFactory,
         IInannaViewModelFactory factory
     )
     {
-        return new DialogService("MessageBox", appResourceService, commandFactory, factory);
+        return new DialogService("MessageBox", commandFactory, factory, services);
     }
 
     public static IServiceProvider GetServiceProvider()

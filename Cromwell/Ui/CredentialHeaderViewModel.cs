@@ -13,9 +13,9 @@ public sealed partial class CredentialHeaderViewModel : ViewModelBase
         CredentialNotify credential,
         IAvaloniaReadOnlyList<InannaCommand> multiCommands,
         IInannaViewModelFactory factory,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         Credential = credential;
         AdaptiveButtons = factory.CreateAdaptiveButtons(credential.Commands);

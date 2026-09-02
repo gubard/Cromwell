@@ -149,7 +149,7 @@ public sealed class CredentialMemoryCache
 
             foreach (var edit in source.Edits)
             {
-                var items = edit.Ids.Select(GetItem).ToArray();
+                var items = edit.Ids.SelectAsSpan(GetItem).ToArray();
 
                 if (edit.IsEditName)
                 {
@@ -279,7 +279,7 @@ public sealed class CredentialMemoryCache
                     continue;
                 }
 
-                var insertItems = changeOrder.InsertIds.Select(GetItem);
+                var insertItems = changeOrder.InsertIds.SelectAsSpan(GetItem);
 
                 foreach (var insertItem in insertItems)
                 {
