@@ -17,9 +17,9 @@ public sealed partial class CredentialParametersViewModel : ParametersViewModelB
         CredentialNotify item,
         ValidationMode validationMode,
         bool isShowEdit,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
-        : base(validationMode, isShowEdit, safeExecuteWrapper)
+        : base(validationMode, isShowEdit, services)
     {
         InitValidation();
         Name = item.Name;
@@ -41,9 +41,9 @@ public sealed partial class CredentialParametersViewModel : ParametersViewModelB
     public CredentialParametersViewModel(
         ValidationMode validationMode,
         bool isShowEdit,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
-        : base(validationMode, isShowEdit, safeExecuteWrapper)
+        : base(validationMode, isShowEdit, services)
     {
         InitValidation();
         Length = 512;

@@ -1,10 +1,11 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:ip="https://github.com/MahApps/IconPacks.Avalonia"
         xmlns:m="clr-namespace:Turtle.Contract.Models;assembly=Turtle.Contract"
         xmlns:cm="clr-namespace:Cromwell.Models"
         xmlns:ih="clr-namespace:Inanna.Helpers;assembly=Inanna"
-        xmlns:s="clr-namespace:Inanna.Services;assembly=Inanna">
+        xmlns:f="clr-namespace:FluentIcons.Avalonia.Fluent;assembly=FluentIcons.Avalonia.Fluent"
+        xmlns:c="clr-namespace:Inanna.Converters;assembly=Inanna"
+        xmlns:af="clr-namespace:FluentIcons.Avalonia.Fluent.Markup;assembly=FluentIcons.Avalonia.Fluent">
     <Style Selector="ItemsControl.credential-view">
         <Setter Property="ItemTemplate">
             <DataTemplate DataType="cm:CredentialNotify">
@@ -14,49 +15,48 @@
                         IsEnabled="{Binding !IsDrag}">
                     <Panel>
                         <Grid ColumnDefinitions="Auto,*,Auto" Classes="horizontal align-stretch">
-                            <ip:PackIconMaterialDesign Kind="Reorder"
-                                                       Classes="s-20 align-center"
-                                                       Background="Transparent"
-                                                       ih:InputElementAssist.IsDragHandle="True"
-                                                       IsVisible="{OnPlatform  Default=True, Android=False, iOS=False}" />
+                            <f:SymbolIcon Symbol="ReOrder"
+                                          Classes="s-20 align-center"
+                                          ih:InputElementAssist.IsDragHandle="True"
+                                          IsVisible="{OnPlatform  Default=True, Android=False, iOS=False}" />
                             <TextBlock Grid.Column="1" Classes="align-left-center text-wrap" Text="{Binding Name}" />
 
                             <Grid Grid.Column="2" RowDefinitions="Auto,Auto">
                                 <StackPanel Classes="horizontal"
-                                            IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static m:CredentialType.Value}}">
+                                            IsVisible="{Binding Type, Converter={x:Static c:IsValueConverter.Instance}, ConverterParameter={x:Static m:CredentialType.Value}}">
                                     <Button Classes="align-center"
-                                            Content="{ip:MaterialDesign Login}"
+                                            Content="{af:SymbolIcon InPrivateAccount}"
                                             Command="{Binding $parent[cm:ICredentialListView].CredentialListViewModel.CromwellCommands.LoginToClipboardCommand}"
                                             CommandParameter="{Binding}" />
                                     <Button Classes="align-center"
-                                            Content="{ip:MaterialDesign Password}"
+                                            Content="{af:SymbolIcon Password}"
                                             Command="{Binding $parent[cm:ICredentialListView].CredentialListViewModel.CromwellCommands.GeneratePasswordCommand}"
                                             CommandParameter="{Binding}" />
                                 </StackPanel>
 
                                 <StackPanel Grid.Row="1" Classes="horizontal">
                                     <Button Classes="align-center danger"
-                                            Content="{ip:MaterialDesign Delete}"
+                                            Content="{af:SymbolIcon Delete}"
                                             Command="{Binding $parent[cm:ICredentialListView].CredentialListViewModel.CromwellCommands.ShowDeleteCredentialCommand}"
                                             CommandParameter="{Binding}" />
 
                                     <Button
-                                        Content="{ip:MaterialDesign MoreHoriz}">
+                                        Content="{af:SymbolIcon ReOrderDotsHorizontal}">
                                         <Button.Flyout>
                                             <MenuFlyout>
-                                                <MenuItem Icon="{ip:MaterialDesign Edit}"
+                                                <MenuItem Icon="{af:SymbolIcon Edit}"
                                                           Command="{Binding $parent[cm:ICredentialListView].CredentialListViewModel.CromwellCommands.ShowEditCredentialCommand}"
                                                           CommandParameter="{Binding}"
                                                           Header="{DynamicResource Lang.Edit}" />
-                                                <MenuItem Icon="{ip:MaterialDesign AccountTree}"
+                                                <MenuItem Icon="{af:SymbolIcon TreeEvergreen}"
                                                           Header="{DynamicResource Lang.ChangeParent}"
                                                           Command="{Binding $parent[cm:ICredentialListView].CredentialListViewModel.CromwellCommands.ShowChangeParentCommand}"
                                                           CommandParameter="{Binding}" />
-                                                <MenuItem Icon="{ip:MaterialDesign Link}"
+                                                <MenuItem Icon="{af:SymbolIcon Link}"
                                                           Header="{DynamicResource Lang.OpenLink}"
                                                           Command="{Binding $parent[cm:ICredentialListView].CredentialListViewModel.CromwellCommands.OpenLinkCommand}"
                                                           CommandParameter="{Binding}"
-                                                          IsVisible="{Binding Link, Converter={x:Static s:IsNotNullOrWhiteSpaceConverter.Instance}}" />
+                                                          IsVisible="{Binding Link, Converter={x:Static c:IsNotNullOrWhiteSpaceConverter.Instance}}" />
                                             </MenuFlyout>
                                         </Button.Flyout>
                                     </Button>

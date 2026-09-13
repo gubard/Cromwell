@@ -13,7 +13,6 @@ namespace Cromwell.Services;
 [Transient(typeof(IPasswordGeneratorService), typeof(PasswordGeneratorService))]
 [Transient(typeof(IClipboardService), typeof(AvaloniaClipboardService))]
 [Transient(typeof(INotificationService), Factory = nameof(GetNotificationService))]
-[Singleton(typeof(IDialogService), Factory = nameof(GetDialogService))]
 [Transient(typeof(ICromwellViewModelFactory), typeof(CromwellViewModelFactory))]
 [Singleton(typeof(IAppResourceService), typeof(AppResourceService))]
 [Singleton(typeof(Application), Factory = nameof(GetApplication))]
@@ -26,15 +25,6 @@ public interface ICromwellServiceProvider
     public static INotificationService GetNotificationService(ICommandFactory commandFactory)
     {
         return new NotificationService("Notifications", TimeSpan.FromSeconds(5), commandFactory);
-    }
-
-    public static IDialogService GetDialogService(
-        ViewModelServices services,
-        ICommandFactory commandFactory,
-        IInannaViewModelFactory factory
-    )
-    {
-        return new DialogService("MessageBox", commandFactory, factory, services);
     }
 
     public static IServiceProvider GetServiceProvider()

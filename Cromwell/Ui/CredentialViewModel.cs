@@ -30,14 +30,14 @@ public sealed partial class CredentialViewModel
         ICromwellViewModelFactory factory,
         InannaCommands inannaCommands,
         CromwellCommands cromwellCommands,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
         : base(
             credentialUiService,
             dialogService,
             stringFormater,
             appResourceService,
-            safeExecuteWrapper,
+            services,
             factory
         )
     {

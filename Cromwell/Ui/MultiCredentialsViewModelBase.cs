@@ -28,10 +28,10 @@ public abstract partial class MultiCredentialsViewModelBase : ViewModelBase
         IDialogService dialogService,
         IStringFormater stringFormater,
         IAppResourceService appResourceService,
-        ISafeExecuteWrapper safeExecuteWrapper,
+        ViewModelServices services,
         ICromwellViewModelFactory factory
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         Selected = new();
         CredentialUiService = credentialUiService;
@@ -75,20 +75,19 @@ public abstract partial class MultiCredentialsViewModelBase : ViewModelBase
         await WrapCommandAsync(
             () =>
                 DialogService.ShowMessageBoxAsync(
-                    new(
-                        header,
+                    header,
+                    InvokeUi(() =>
                         new TextBlock
                         {
                             Text = StringFormater.Format(
                                 AppResourceService.GetResource<string>("Lang.AskDelete"),
                                 SelectedCredentials.Select(x => x.Name).JoinString(", ")
                             ),
-                        },
-                        SafeExecuteWrapper,
-                        button,
-                        DialogService.CancelButton
+                        }
                     ),
-                    ct
+                    ct,
+                    button,
+                    DialogService.CancelButton
                 ),
             ct
         );
@@ -119,8 +118,11 @@ public abstract partial class MultiCredentialsViewModelBase : ViewModelBase
         await WrapCommandAsync(
             () =>
                 DialogService.ShowMessageBoxAsync(
-                    new(header, credential, SafeExecuteWrapper, button, DialogService.CancelButton),
-                    ct
+                    header,
+                    credential,
+                    ct,
+                    button,
+                    DialogService.CancelButton
                 ),
             ct
         );

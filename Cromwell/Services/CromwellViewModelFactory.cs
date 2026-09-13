@@ -54,7 +54,7 @@ public sealed class CromwellViewModelFactory : ICromwellViewModelFactory
             this,
             _serviceProvider.GetService<InannaCommands>(),
             _serviceProvider.GetService<CromwellCommands>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 
@@ -64,7 +64,7 @@ public sealed class CromwellViewModelFactory : ICromwellViewModelFactory
             credential,
             ValidationMode.ValidateAll,
             false,
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 
@@ -73,13 +73,13 @@ public sealed class CromwellViewModelFactory : ICromwellViewModelFactory
         return new(
             _serviceProvider.GetService<ICredentialUiCache>(),
             _serviceProvider.GetService<ICredentialUiService>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 
     public ChangeParentCredentialViewModel CreateChangeParentCredential()
     {
-        return new(this, _serviceProvider.GetService<ISafeExecuteWrapper>());
+        return new(this, _serviceProvider.GetService<ViewModelServices>());
     }
 
     public RootCredentialsViewModel CreateRootCredentials()
@@ -91,7 +91,7 @@ public sealed class CromwellViewModelFactory : ICromwellViewModelFactory
             _serviceProvider.GetService<IAppResourceService>(),
             _serviceProvider.GetService<ICredentialUiCache>(),
             this,
-            _serviceProvider.GetService<ISafeExecuteWrapper>(),
+            _serviceProvider.GetService<ViewModelServices>(),
             _serviceProvider.GetService<CromwellCommands>()
         );
     }
@@ -106,7 +106,7 @@ public sealed class CromwellViewModelFactory : ICromwellViewModelFactory
             item,
             validationMode,
             isShowEdit,
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 
@@ -115,7 +115,7 @@ public sealed class CromwellViewModelFactory : ICromwellViewModelFactory
         bool isShowEdit
     )
     {
-        return new(validationMode, isShowEdit, _serviceProvider.GetService<ISafeExecuteWrapper>());
+        return new(validationMode, isShowEdit, _serviceProvider.GetService<ViewModelServices>());
     }
 
     public CredentialHeaderViewModel CreateCredentialHeader(
@@ -127,7 +127,7 @@ public sealed class CromwellViewModelFactory : ICromwellViewModelFactory
             credential,
             multiCommands,
             _serviceProvider.GetService<IInannaViewModelFactory>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 
@@ -138,7 +138,7 @@ public sealed class CromwellViewModelFactory : ICromwellViewModelFactory
         return new(
             commands,
             _serviceProvider.GetService<IInannaViewModelFactory>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 

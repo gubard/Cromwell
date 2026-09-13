@@ -103,52 +103,47 @@ public sealed class CromwellCommands : Commands
                 return ServiceProvider
                     .GetService<IDialogService>()
                     .ShowMessageBoxAsync(
-                        new(
-                            ServiceProvider
-                                .GetService<IStringFormater>()
-                                .Format(
-                                    ServiceProvider
-                                        .GetService<IAppResourceService>()
-                                        .GetResource<string>("Lang.EditItem"),
-                                    credential.Name
-                                )
-                                .DispatchToDialogHeader(),
-                            parameters,
-                            ServiceProvider.GetService<ISafeExecuteWrapper>(),
-                            new(
+                        ServiceProvider
+                            .GetService<IStringFormater>()
+                            .Format(
                                 ServiceProvider
                                     .GetService<IAppResourceService>()
-                                    .GetResource<string>("Lang.Edit"),
-                                ServiceProvider
-                                    .GetService<ICommandFactory>()
-                                    .CreateCommand(async c =>
-                                    {
-                                        await ServiceProvider
-                                            .GetService<IDialogService>()
-                                            .CloseMessageBoxAsync(c);
+                                    .GetResource<string>("Lang.EditItem"),
+                                credential.Name
+                            )
+                            .DispatchToDialogHeader(),
+                        parameters,
+                        ct,
+                        new(
+                            ServiceProvider
+                                .GetService<IAppResourceService>()
+                                .GetResource<string>("Lang.Edit"),
+                            ServiceProvider
+                                .GetService<ICommandFactory>()
+                                .CreateCommand(async c =>
+                                {
+                                    await ServiceProvider
+                                        .GetService<IDialogService>()
+                                        .CloseMessageBoxAsync(c);
 
-                                        return await ServiceProvider
-                                            .GetService<ICredentialUiService>()
-                                            .PostAsync(
-                                                Guid.NewGuid(),
-                                                new()
-                                                {
-                                                    Edits =
-                                                    [
-                                                        parameters.CreateEditCredential(
-                                                            credential.Id
-                                                        ),
-                                                    ],
-                                                },
-                                                c
-                                            );
-                                    }),
-                                null,
-                                DialogButtonType.Primary
-                            ),
-                            ServiceProvider.GetService<IDialogService>().CancelButton
+                                    return await ServiceProvider
+                                        .GetService<ICredentialUiService>()
+                                        .PostAsync(
+                                            Guid.NewGuid(),
+                                            new()
+                                            {
+                                                Edits =
+                                                [
+                                                    parameters.CreateEditCredential(credential.Id),
+                                                ],
+                                            },
+                                            c
+                                        );
+                                }),
+                            null,
+                            DialogButtonType.Primary
                         ),
-                        ct
+                        ServiceProvider.GetService<IDialogService>().CancelButton
                     );
             }
         );
@@ -158,46 +153,43 @@ public sealed class CromwellCommands : Commands
                 ServiceProvider
                     .GetService<IDialogService>()
                     .ShowMessageBoxAsync(
+                        ServiceProvider
+                            .GetService<IAppResourceService>()
+                            .GetResource<string>("Lang.Delete")
+                            .DispatchToDialogHeader(),
+                        ServiceProvider
+                            .GetService<IStringFormater>()
+                            .Format(
+                                ServiceProvider
+                                    .GetService<IAppResourceService>()
+                                    .GetResource<string>("Lang.AskDelete"),
+                                credential.Name
+                            ),
+                        ct,
                         new(
                             ServiceProvider
                                 .GetService<IAppResourceService>()
-                                .GetResource<string>("Lang.Delete")
-                                .DispatchToDialogHeader(),
+                                .GetResource<string>("Lang.Delete"),
                             ServiceProvider
-                                .GetService<IStringFormater>()
-                                .Format(
-                                    ServiceProvider
-                                        .GetService<IAppResourceService>()
-                                        .GetResource<string>("Lang.AskDelete"),
-                                    credential.Name
-                                ),
-                            ServiceProvider.GetService<ISafeExecuteWrapper>(),
-                            new(
-                                ServiceProvider
-                                    .GetService<IAppResourceService>()
-                                    .GetResource<string>("Lang.Delete"),
-                                ServiceProvider
-                                    .GetService<ICommandFactory>()
-                                    .CreateCommand(async c =>
-                                    {
-                                        await ServiceProvider
-                                            .GetService<IDialogService>()
-                                            .CloseMessageBoxAsync(c);
+                                .GetService<ICommandFactory>()
+                                .CreateCommand(async c =>
+                                {
+                                    await ServiceProvider
+                                        .GetService<IDialogService>()
+                                        .CloseMessageBoxAsync(c);
 
-                                        return await ServiceProvider
-                                            .GetService<ICredentialUiService>()
-                                            .PostAsync(
-                                                Guid.NewGuid(),
-                                                new() { DeleteIds = [credential.Id] },
-                                                ct
-                                            );
-                                    }),
-                                null,
-                                DialogButtonType.Primary
-                            ),
-                            ServiceProvider.GetService<IDialogService>().CancelButton
+                                    return await ServiceProvider
+                                        .GetService<ICredentialUiService>()
+                                        .PostAsync(
+                                            Guid.NewGuid(),
+                                            new() { DeleteIds = [credential.Id] },
+                                            ct
+                                        );
+                                }),
+                            null,
+                            DialogButtonType.Primary
                         ),
-                        ct
+                        ServiceProvider.GetService<IDialogService>().CancelButton
                     )
         );
 
@@ -217,59 +209,56 @@ public sealed class CromwellCommands : Commands
                 return ServiceProvider
                     .GetService<IDialogService>()
                     .ShowMessageBoxAsync(
-                        new(
-                            ServiceProvider
-                                .GetService<IStringFormater>()
-                                .Format(
-                                    ServiceProvider
-                                        .GetService<IAppResourceService>()
-                                        .GetResource<string>("Lang.ChangeParentItem"),
-                                    item.Name
-                                )
-                                .DispatchToDialogHeader(),
-                            viewModel,
-                            ServiceProvider.GetService<ISafeExecuteWrapper>(),
-                            new(
+                        ServiceProvider
+                            .GetService<IStringFormater>()
+                            .Format(
                                 ServiceProvider
                                     .GetService<IAppResourceService>()
-                                    .GetResource<string>("Lang.ChangeParent"),
-                                ServiceProvider
-                                    .GetService<ICommandFactory>()
-                                    .CreateCommand(async c =>
-                                    {
-                                        var parentId = viewModel.IsRoot
-                                            ? null
-                                            : viewModel.Tree.Selected?.Id;
+                                    .GetResource<string>("Lang.ChangeParentItem"),
+                                item.Name
+                            )
+                            .DispatchToDialogHeader(),
+                        viewModel,
+                        ct,
+                        new(
+                            ServiceProvider
+                                .GetService<IAppResourceService>()
+                                .GetResource<string>("Lang.ChangeParent"),
+                            ServiceProvider
+                                .GetService<ICommandFactory>()
+                                .CreateCommand(async c =>
+                                {
+                                    var parentId = viewModel.IsRoot
+                                        ? null
+                                        : viewModel.Tree.Selected?.Id;
 
-                                        await ServiceProvider
-                                            .GetService<IDialogService>()
-                                            .CloseMessageBoxAsync(c);
+                                    await ServiceProvider
+                                        .GetService<IDialogService>()
+                                        .CloseMessageBoxAsync(c);
 
-                                        return await ServiceProvider
-                                            .GetService<ICredentialUiService>()
-                                            .PostAsync(
-                                                Guid.NewGuid(),
-                                                new()
-                                                {
-                                                    Edits =
-                                                    [
-                                                        new()
-                                                        {
-                                                            Ids = [item.Id],
-                                                            ParentId = parentId,
-                                                            IsEditParentId = true,
-                                                        },
-                                                    ],
-                                                },
-                                                c
-                                            );
-                                    }),
-                                null,
-                                DialogButtonType.Primary
-                            ),
-                            ServiceProvider.GetService<IDialogService>().CancelButton
+                                    return await ServiceProvider
+                                        .GetService<ICredentialUiService>()
+                                        .PostAsync(
+                                            Guid.NewGuid(),
+                                            new()
+                                            {
+                                                Edits =
+                                                [
+                                                    new()
+                                                    {
+                                                        Ids = [item.Id],
+                                                        ParentId = parentId,
+                                                        IsEditParentId = true,
+                                                    },
+                                                ],
+                                            },
+                                            c
+                                        );
+                                }),
+                            null,
+                            DialogButtonType.Primary
                         ),
-                        ct
+                        ServiceProvider.GetService<IDialogService>().CancelButton
                     );
             }
         );

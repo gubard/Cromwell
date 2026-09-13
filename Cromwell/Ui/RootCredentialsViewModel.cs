@@ -28,7 +28,7 @@ public sealed partial class RootCredentialsViewModel
         IAppResourceService appResourceService,
         ICredentialUiCache credentialUiCache,
         ICromwellViewModelFactory factory,
-        ISafeExecuteWrapper safeExecuteWrapper,
+        ViewModelServices services,
         CromwellCommands cromwellCommands
     )
         : base(
@@ -36,7 +36,7 @@ public sealed partial class RootCredentialsViewModel
             dialogService,
             stringFormater,
             appResourceService,
-            safeExecuteWrapper,
+            services,
             factory
         )
     {
