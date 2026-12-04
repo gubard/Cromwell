@@ -6,6 +6,7 @@ using Cromwell.Models;
 using Cromwell.Services;
 using FluentIcons.Common;
 using Gaia.Helpers;
+using Gaia.Models;
 using Gaia.Services;
 using Inanna.Helpers;
 using Inanna.Models;
@@ -73,7 +74,7 @@ public sealed partial class RootCredentialsViewModel
     public ConfiguredValueTaskAwaitable RefreshAsync(CancellationToken ct)
     {
         return WrapCommandAsync(
-            () => CredentialUiService.GetAsync(new() { IsGetRoots = true }, ct),
+            () => CredentialUiService.GetAsync(new() { IsGetRoots = true }, ct).ToResultAsync(),
             ct
         );
     }
@@ -151,7 +152,7 @@ public sealed partial class RootCredentialsViewModel
         await WrapCommandAsync(() => CreateCore(parameters, ct).ConfigureAwait(false), ct);
     }
 
-    private async ValueTask<IValidationErrors> CreateCore(
+    private async ValueTask<Result> CreateCore(
         CredentialParametersViewModel parameters,
         CancellationToken ct
     )
@@ -160,17 +161,14 @@ public sealed partial class RootCredentialsViewModel
 
         if (parameters.HasErrors)
         {
-            return new DefaultValidationErrors();
+            return Result.Ok;
         }
 
         var credential = parameters.CreateCredential(Guid.NewGuid(), null);
         await DialogService.CloseMessageBoxAsync(ct);
 
-        return await CredentialUiService.PostAsync(
-            Guid.NewGuid(),
-            new() { CreateCredentials = [credential] },
-            ct
-        );
-        ;
+        return await CredentialUiService
+            .PostAsync(Guid.NewGuid(), new() { CreateCredentials = [credential] }, ct)
+            .ToResultAsync();
     }
 }

@@ -4,11 +4,11 @@ using CommunityToolkit.Mvvm.Input;
 using Cromwell.Models;
 using Cromwell.Services;
 using Gaia.Helpers;
+using Gaia.Models;
 using Gaia.Services;
 using Inanna.Helpers;
 using Inanna.Models;
 using Inanna.Services;
-using Turtle.Contract.Models;
 
 namespace Cromwell.Ui;
 
@@ -47,7 +47,7 @@ public abstract partial class MultiCredentialsViewModelBase : ViewModelBase
         await WrapCommandAsync(() => MultiDeleteCore(ct).ConfigureAwait(false), ct);
     }
 
-    private async ValueTask<TurtlePostResponse> MultiDeleteCore(CancellationToken ct)
+    private async ValueTask<Result> MultiDeleteCore(CancellationToken ct)
     {
         var response = await CredentialUiService.PostAsync(
             Guid.NewGuid(),
@@ -57,7 +57,7 @@ public abstract partial class MultiCredentialsViewModelBase : ViewModelBase
 
         await DialogService.CloseMessageBoxAsync(ct);
 
-        return response;
+        return response.ToResult();
     }
 
     [RelayCommand]
@@ -137,14 +137,14 @@ public abstract partial class MultiCredentialsViewModelBase : ViewModelBase
         await WrapCommandAsync(() => MultiEditCore(parameters, ct).ConfigureAwait(false), ct);
     }
 
-    private async ValueTask<IValidationErrors> MultiEditCore(
+    private async ValueTask<Result> MultiEditCore(
         CredentialParametersViewModel parameters,
         CancellationToken ct
     )
     {
         if (parameters.HasErrors)
         {
-            return new DefaultValidationErrors();
+            return Result.Ok;
         }
 
         var ids = SelectedCredentials.Select(x => x.Id).ToArray();
@@ -158,6 +158,6 @@ public abstract partial class MultiCredentialsViewModelBase : ViewModelBase
 
         await DialogService.CloseMessageBoxAsync(ct);
 
-        return response;
+        return response.ToResult();
     }
 }

@@ -138,7 +138,8 @@ public sealed class CromwellCommands : Commands
                                                 ],
                                             },
                                             c
-                                        );
+                                        )
+                                        .ToResultAsync();
                                 }),
                             null,
                             DialogButtonType.Primary
@@ -184,7 +185,8 @@ public sealed class CromwellCommands : Commands
                                             Guid.NewGuid(),
                                             new() { DeleteIds = [credential.Id] },
                                             ct
-                                        );
+                                        )
+                                        .ToResultAsync();
                                 }),
                             null,
                             DialogButtonType.Primary
@@ -253,7 +255,8 @@ public sealed class CromwellCommands : Commands
                                                 ],
                                             },
                                             c
-                                        );
+                                        )
+                                        .ToResultAsync();
                                 }),
                             null,
                             DialogButtonType.Primary

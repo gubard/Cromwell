@@ -1,4 +1,4 @@
-﻿using Gaia.Services;
+﻿using Gaia.Models;
 using Inanna.Services;
 using Turtle.Contract.Models;
 using Turtle.Contract.Services;
@@ -28,7 +28,7 @@ public sealed class CredentialUiService(
     >(credentialHttpService, dbService, uiCache, navigator, serviceName, statusBarService, factory),
         ICredentialUiService
 {
-    protected override async ValueTask<IValidationErrors> RefreshServiceCore(CancellationToken ct)
+    protected override async ValueTask<Result> RefreshServiceCore(CancellationToken ct)
     {
         var request = new TurtleGetRequest
         {
@@ -37,9 +37,14 @@ public sealed class CredentialUiService(
             IsGetSelectors = true,
         };
 
-        var response = await DbService.GetAsync(request, ct);
+        var result = await DbService.GetAsync(request, ct);
+
+        if (!result.TryGet(out var response, out var error))
+        {
+            return error;
+        }
         await UiCache.UpdateAsync(response, ct);
 
-        return response;
+        return Result.Ok;
     }
 }
