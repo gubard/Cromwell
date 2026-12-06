@@ -37,12 +37,13 @@ public sealed class CredentialUiService(
             IsGetSelectors = true,
         };
 
-        var result = await DbService.GetAsync(request, ct);
+        var result = await GetAsync(request, ct);
 
         if (!result.TryGet(out var response, out var error))
         {
             return error;
         }
+
         await UiCache.UpdateAsync(response, ct);
 
         return Result.Ok;
